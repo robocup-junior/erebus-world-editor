@@ -23,7 +23,7 @@ interface ViewTool {
 }
 interface ViewOptions {
     onView?(v: { zoom: number }): void;
-    fitInset?(): number;
+    fitInset?(): { side: 'left' | 'right'; width: number } | null;
     // under the tiles' floors (over the rooms' colours), and over them (under the grid and walls)
     underlay?(ctx: CanvasRenderingContext2D, v: { scale: number }): void;
     overFloor?(ctx: CanvasRenderingContext2D, v: { scale: number }): void;
@@ -187,12 +187,15 @@ function create(canvas: HTMLCanvasElement, options: ViewOptions = {}): MapView {
         autoFit = true;
         if (!map) return draw();
         const pad = 24;
-        // room kept free on the right (a panel floating over the map), when there is width for it
-        const right = options.fitInset ? Math.max(0, options.fitInset()) : 0;
-        const free = cssW - right > 0.55 * cssW ? cssW - right : cssW;
+        // room kept free for a panel floating over the map, when there is width for it
+        const inset = options.fitInset?.();
+        const insetWidth = Math.max(0, inset?.width ?? 0);
+        const available = cssW - insetWidth;
+        const free = available > 0.55 * cssW ? available : cssW;
+        const left = inset?.side === 'left' ? cssW - free : 0;
         const w = map.width * TILE, h = map.length * TILE;
         view.scale = Math.max(0.5, Math.min((free - 2 * pad) / w, (cssH - 2 * pad) / h));
-        view.ox = (free - w * view.scale) / 2;
+        view.ox = left + (free - w * view.scale) / 2;
         view.oy = (cssH - h * view.scale) / 2;
         draw();
         changed();

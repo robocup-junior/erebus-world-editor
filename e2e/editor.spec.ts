@@ -36,6 +36,35 @@ test('right to left (fa): the page turned, the map not', async ({ page }) => {
     await shot(page, 'tool-victim-fa');
 });
 
+test('the fitted map leaves room for checks at the inline end', async ({ page }) => {
+    await boot(page, { lang: 'en' });
+    await openMap(page, 'mapB.json');
+    const canvas = page.locator('#edCanvas');
+    const checks = page.locator('.ed-checks');
+    await expect(checks.locator('.ed-problems')).toBeVisible();
+
+    async function checkLayout(rtl: boolean) {
+        const stage = (await canvas.boundingBox())!;
+        const card = (await checks.boundingBox())!;
+        expect(rtl ? card.x - stage.x : stage.x + stage.width - card.x - card.width).toBeCloseTo(12);
+        await expect.poll(async () => {
+            const [mapLeft] = await at(page, 0, 0);
+            const [mapRight] = await at(page, 9 * 12, 0); // mapB is nine tiles wide
+            return rtl ? mapLeft - (card.x + card.width) : card.x - mapRight;
+        }).toBeGreaterThan(0);
+    }
+
+    await checkLayout(false);
+    await page.locator('.ed-status .ed-lang').click();
+    await page.locator('.ed-lang-item[lang="fa"]').click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await checkLayout(true);
+
+    await page.locator('.ed-view button').nth(1).click();
+    await page.locator('.ed-view button').last().click();
+    await checkLayout(true);
+});
+
 // every language: its flag and name in the menu, and the page in it (the lang attribute, its texts)
 test('the languages: each with its flag, each switching the page', async ({ page }) => {
     await boot(page, { lang: 'en' });

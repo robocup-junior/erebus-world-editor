@@ -689,11 +689,11 @@
 .ed-tool:focus-visible,
 .ed-btn:focus-visible { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.45); }
 
-/* checks: a card floating at the top right of the map; its header folds it to a bar */
+/* checks: a card floating at the map's upper inline end; its header folds it to a bar */
 .ed-checks {
     position: absolute;
     top: 12px;
-    right: 12px;
+    inset-inline-end: 12px;
     z-index: 2;
     width: min(340px, calc(100% - 24px));
     max-height: calc(100% - 24px);
@@ -1539,8 +1539,7 @@
 
 /* Right to left (a language whose dir is rtl, i18n.ts): the properties above are logical, so the
    page turns by itself; what they do not turn is here. The map, the rotation dial and the colour
-   picker are pictures of the field and stay as they are, and so does the checks card: the map's fit
-   keeps clear of it on the right (editor.ts, fitInset). */
+   picker are pictures of the field and stay as they are. */
 /* the arrows of the guide's buttons (on, back) point the other way; arrows that are pictures (an
    obstacle's or a room 4 shape's icon) do not */
 [dir="rtl"] .ed-flip { transform: scaleX(-1); }
