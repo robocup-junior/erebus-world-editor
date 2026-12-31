@@ -24,10 +24,11 @@ const RING_LIST = [
 // The letter's own ink centred on (x, y) (the font's middle line sits higher or lower than the
 // letter depending on the letter)
 function centredText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number) {
+    // measured as it is drawn: from its left, on the baseline
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
     const m = ctx.measureText(text);
     if (m && m.actualBoundingBoxAscent !== undefined) {
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'alphabetic';
         ctx.fillText(text, x - (m.actualBoundingBoxLeft !== undefined ? (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2 : m.width / 2),
             y + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
         return;

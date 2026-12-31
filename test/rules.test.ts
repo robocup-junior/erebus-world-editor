@@ -84,7 +84,7 @@ for (const year of R.years()) {
   });
 
   test(`${year}: its own texts are of keys there are, in every language`, () => {
-    for (const code of ['en', 'ja']) {
+    for (const code of ['en', 'ja', 'fa']) {
       const own = (lang(code).years || {})[year];
       if (!own) continue;
       const base = lang(code);

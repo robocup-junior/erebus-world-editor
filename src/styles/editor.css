@@ -11,7 +11,7 @@
 
 .ed-beta-badge {
     display: inline-block;
-    margin-left: 0.5rem;
+    margin-inline-start: 0.5rem;
     padding: 0.05rem 0.5rem;
     border-radius: 999px;
     background: #f59e0b;
@@ -39,13 +39,13 @@
     align-items: center;
     font-weight: 700;
     white-space: nowrap;
-    padding-right: 0.4rem;
+    padding-inline-end: 0.4rem;
 }
 
 .ed-logo {
     width: 22px;
     height: 22px;
-    margin-right: 0.45rem;
+    margin-inline-end: 0.45rem;
     flex: none;
 }
 
@@ -108,8 +108,8 @@
     display: flex;
     align-items: center;
     gap: 0.15rem;
-    padding-left: 0.5rem;
-    border-left: 1px solid var(--ed-line);
+    padding-inline-start: 0.5rem;
+    border-inline-start: 1px solid var(--ed-line);
 }
 
 .ed-spacer {
@@ -206,7 +206,7 @@
     align-items: center;
     gap: 0.2rem;
     padding: 0.5rem 0;
-    border-right: 1px solid var(--ed-line);
+    border-inline-end: 1px solid var(--ed-line);
     background: #f8fafc;
     overflow-y: auto;
 }
@@ -274,7 +274,7 @@
 
 .ed-tool-key {
     position: absolute;
-    right: 2px;
+    inset-inline-end: 2px;
     bottom: 0;
     font-size: 0.55rem;
     font-weight: 700;
@@ -289,7 +289,7 @@
 }
 
 .ed-tool-panel {
-    border-right: 1px solid var(--ed-line);
+    border-inline-end: 1px solid var(--ed-line);
 }
 
 .ed-tool-head {
@@ -355,7 +355,7 @@
     color: var(--ed-text);
     font-size: 0.85rem;
     font-weight: 600;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 
@@ -380,11 +380,11 @@
 }
 
 .ed-choice-note {
-    margin-left: auto;
+    margin-inline-start: auto;
     min-width: 0;
     /* the room's name stays on one line; only its note wraps when the panel is narrow */
     white-space: normal;
-    text-align: right;
+    text-align: end;
     font-size: 0.72rem;
     font-weight: 400;
     color: var(--ed-muted);
@@ -543,7 +543,7 @@
 /* ---- checks and map settings ---- */
 
 .ed-count {
-    margin-left: auto;
+    margin-inline-start: auto;
     min-width: 1.6rem;
     padding: 0 0.4rem;
     border-radius: 999px;
@@ -595,7 +595,7 @@
 }
 
 .ed-jump {
-    margin-left: auto;
+    margin-inline-start: auto;
     color: #cbd5e1;
 }
 
@@ -623,7 +623,7 @@
 
 /* the language and the guide, at the right end of the status line (the guide last, at the corner),
    set off from the copyright by a rule */
-.ed-status-tools { display: inline-flex; align-items: center; gap: 0.25rem; flex: none; padding-left: 0.8rem; border-left: 1px solid var(--ed-line); }
+.ed-status-tools { display: inline-flex; align-items: center; gap: 0.25rem; flex: none; padding-inline-start: 0.8rem; border-inline-start: 1px solid var(--ed-line); }
 .ed-status-btn {
     display: inline-flex;
     align-items: center;
@@ -670,7 +670,7 @@
 @media (max-width: 1024px) {
     .ed { overflow-y: auto; }
     .ed-body { flex: none; grid-template-columns: 52px minmax(0, 1fr); }
-    .ed-tool-panel { grid-column: 2; border-right: none; border-bottom: 1px solid var(--ed-line); }
+    .ed-tool-panel { grid-column: 2; border-inline-end: none; border-bottom: 1px solid var(--ed-line); }
     .ed-stage { grid-column: 2; height: 65vh; }
     .ed-rail { grid-row: 1 / span 2; }
 }
@@ -689,11 +689,11 @@
 .ed-tool:focus-visible,
 .ed-btn:focus-visible { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.45); }
 
-/* checks: a card floating at the top right of the map; its header folds it to a bar */
+/* checks: a card floating at the map's upper inline end; its header folds it to a bar */
 .ed-checks {
     position: absolute;
     top: 12px;
-    right: 12px;
+    inset-inline-end: 12px;
     z-index: 2;
     width: min(340px, calc(100% - 24px));
     max-height: calc(100% - 24px);
@@ -726,7 +726,7 @@
 .ed-checks-head .fas.warn { color: #d97706; }
 .ed-checks-head .fas.bad { color: #dc2626; }
 
-.ed-checks-head .ed-count { margin-left: auto; }
+.ed-checks-head .ed-count { margin-inline-start: auto; }
 
 .ed-checks-chevron {
     color: #94a3b8;
@@ -943,8 +943,8 @@
 .ed-size-field { display: grid; grid-template-columns: 34px 1fr 34px; height: 36px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; overflow: hidden; }
 .ed-size-field:focus-within { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
 .ed-size-field button { border: none; background: #f8fafc; color: #475569; font-size: 0.7rem; cursor: pointer; }
-.ed-size-field button:first-child { border-right: 1px solid #e2e8f0; }
-.ed-size-field button:last-child { border-left: 1px solid #e2e8f0; }
+.ed-size-field button:first-child { border-inline-end: 1px solid #e2e8f0; }
+.ed-size-field button:last-child { border-inline-start: 1px solid #e2e8f0; }
 .ed-size-field button:hover:not(:disabled) { background: #eff6ff; color: #1d4ed8; }
 .ed-size-field button:disabled { opacity: 0.35; cursor: default; }
 .ed-size-field input { width: 100%; min-width: 0; border: none; outline: none; text-align: center; font-size: 1.05rem; font-weight: 700; color: var(--ed-text); font-variant-numeric: tabular-nums; background: transparent; cursor: text; -moz-appearance: textfield; appearance: textfield; }
@@ -957,20 +957,20 @@
 .ed-shape-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
 .ed-shape-modes .ed-choice { width: 100%; min-width: 0; }
 /* a long name (Insérer une colonne) goes on two lines, not cut off */
-.ed-shape-modes .ed-choice { white-space: normal; line-height: 1.2; text-align: left; }
+.ed-shape-modes .ed-choice { white-space: normal; line-height: 1.2; text-align: start; }
 .ed-shape-modes .ed-choice.outline { grid-column: 1 / -1; }
 .ed-size-box.fresh { border-color: #3b82f6; background: #eff6ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
 
 /* the β badge opens a small menu: what β means and the way back to the classic editor */
-.ed-beta-wrap { position: relative; display: inline-flex; margin-left: 0.4rem; }
-.ed-beta-btn { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: 0; border: none; line-height: 1.5; cursor: pointer; }
+.ed-beta-wrap { position: relative; display: inline-flex; margin-inline-start: 0.4rem; }
+.ed-beta-btn { display: inline-flex; align-items: center; gap: 0.25rem; margin-inline-start: 0; border: none; line-height: 1.5; cursor: pointer; }
 .ed-beta-btn .fa-caret-down { font-size: 0.7em; opacity: 0.8; }
 .ed-beta-btn:hover, .ed-beta-btn.open { filter: brightness(0.95); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); }
 .ed-beta-back { position: fixed; inset: 0; z-index: 1040; }
 .ed-beta-menu {
     position: absolute;
     top: calc(100% + 8px);
-    left: -8px;
+    inset-inline-start: -8px;
     z-index: 1041;
     width: 300px;
     padding: 0.7rem;
@@ -995,7 +995,7 @@
 .ed-tour-dot {
     position: absolute;
     top: -3px;
-    right: -3px;
+    inset-inline-end: -3px;
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -1021,7 +1021,7 @@
     border-radius: 11px;
     background: #fffbeb;
     color: #92400e;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 .ed-empty-tour:hover { background: #fef3c7; }
@@ -1088,7 +1088,7 @@
 }
 .ed-tour-count { color: var(--ed-muted); font-variant-numeric: tabular-nums; }
 .ed-tour-x {
-    margin-left: auto;
+    margin-inline-start: auto;
     width: 26px;
     height: 26px;
     border: none;
@@ -1102,7 +1102,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    margin-left: auto;
+    margin-inline-start: auto;
     padding: 0.15rem 0.45rem;
     border: none;
     border-radius: 6px;
@@ -1112,7 +1112,7 @@
     cursor: pointer;
 }
 .ed-tour-fold:hover { background: #f1f5f9; color: var(--ed-text); }
-.ed-tour-fold + .ed-tour-x { margin-left: 0; }
+.ed-tour-fold + .ed-tour-x { margin-inline-start: 0; }
 /* folded: the title, what to do and the buttons */
 .ed-tour-card.compact .ed-tour-body,
 .ed-tour-card.compact .ed-tour-keys,
@@ -1138,7 +1138,7 @@
 .ed-tour-icon { font-size: 2.2rem; color: var(--ed-accent); margin: 0.2rem 0 0.4rem; }
 .ed-tour-card h2 { margin: 0 0 0.45rem; font-size: 1.05rem; font-weight: 700; color: #0f172a; }
 .ed-tour-body p { margin: 0 0 0.5rem; font-size: 0.86rem; line-height: 1.65; }
-.ed-tour-card.welcome .ed-tour-body p { text-align: left; }
+.ed-tour-card.welcome .ed-tour-body p { text-align: start; }
 .ed-tour-keys { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.15rem 0 0.5rem; }
 .ed-tour-keys kbd {
     padding: 0.08rem 0.45rem;
@@ -1176,7 +1176,7 @@
 .ed-tour-nav:hover { background: #f1f5f9; }
 .ed-tour-nav.primary { border-color: var(--ed-accent); background: var(--ed-accent); color: #fff; }
 .ed-tour-nav.primary:hover { background: #1d4ed8; }
-.ed-tour-tip { margin-top: 0.55rem; font-size: 0.7rem; color: #94a3b8; text-align: right; }
+.ed-tour-tip { margin-top: 0.55rem; font-size: 0.7rem; color: #94a3b8; text-align: end; }
 .ed-tour-foot { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 0.4rem; }
 .ed-tour-foot .ed-tour-skip { padding: 0; font-size: 0.76rem; }
 .ed-tour-foot .ed-tour-tip { margin: 0 0 0 auto; }
@@ -1199,7 +1199,7 @@
     line-height: 1.55;
 }
 .ed-tour-task > .fas { margin-top: 0.2rem; color: #ea580c; }
-.ed-tour-task strong { margin-right: 0.35rem; }
+.ed-tour-task strong { margin-inline-end: 0.35rem; }
 .ed-tour-task.done { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
 /* the task as the map now asks it (too much done, something else, part left) */
 .ed-tour-task.changed { border-color: #fcd34d; background: #fffbeb; color: #92400e; animation: ed-rise 0.2s ease-out; }
@@ -1233,7 +1233,7 @@
     color: #5b21b6;
     font-size: 0.84rem;
     font-weight: 600;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 .ed-tour-inner:hover { background: #ede9fe; }
@@ -1286,7 +1286,7 @@
     border: 1px solid var(--ed-line);
     border-radius: 12px;
     background: #fff;
-    text-align: left;
+    text-align: start;
     color: var(--ed-text);
     cursor: pointer;
     transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
@@ -1322,7 +1322,7 @@
 .ed-restore { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .ed-restore-what { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.8; }
 .ed-restore:disabled { cursor: not-allowed; }
-.ed-restore-note { display: flex; align-items: baseline; gap: 0.35rem; margin-top: 0.35rem; font-size: 0.72rem; color: #64748b; line-height: 1.5; text-align: left; }
+.ed-restore-note { display: flex; align-items: baseline; gap: 0.35rem; margin-top: 0.35rem; font-size: 0.72rem; color: #64748b; line-height: 1.5; text-align: start; }
 
 /* the most the map can score: its button in the top bar, and the card it opens */
 .ed-score { position: relative; }
@@ -1332,7 +1332,7 @@
 .ed-score-menu {
     position: absolute;
     top: calc(100% + 8px);
-    right: 0;
+    inset-inline-end: 0;
     z-index: 1041;
     width: 380px;
     padding: 0.8rem 0.9rem;
@@ -1347,23 +1347,23 @@
 .ed-score-lead { margin: 0 0 0.6rem; font-size: 0.76rem; line-height: 1.5; color: var(--ed-muted); }
 .ed-score-note { margin: 0; font-size: 0.82rem; color: #b45309; }
 .ed-score-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-.ed-score-table th, .ed-score-table td { padding: 0.32rem 0.25rem; border-top: 1px solid #f1f5f9; text-align: left; font-weight: 400; vertical-align: middle; }
+.ed-score-table th, .ed-score-table td { padding: 0.32rem 0.25rem; border-top: 1px solid #f1f5f9; text-align: start; font-weight: 400; vertical-align: middle; }
 .ed-score-table tbody th { white-space: nowrap; font-weight: 600; }
-.ed-score-table .ed-room { display: inline-block; margin-right: 0.35rem; vertical-align: -2px; }
-.ed-score-mult { margin-left: 0.3rem; font-size: 0.72rem; font-weight: 400; color: var(--ed-muted); }
+.ed-score-table .ed-room { display: inline-block; margin-inline-end: 0.35rem; vertical-align: -2px; }
+.ed-score-mult { margin-inline-start: 0.3rem; font-size: 0.72rem; font-weight: 400; color: var(--ed-muted); }
 .ed-score-what { color: var(--ed-muted); font-size: 0.74rem; }
-.ed-score-pts { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ed-score-pts { text-align: end !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ed-score-table tfoot th, .ed-score-table tfoot td { border-top: 1px solid #e2e8f0; }
 .ed-score-total th, .ed-score-total td { font-weight: 700 !important; }
-.ed-score-notes { margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.72rem; line-height: 1.5; color: var(--ed-muted); }
+.ed-score-notes { margin: 0.6rem 0 0; padding-inline-start: 1.1rem; font-size: 0.72rem; line-height: 1.5; color: var(--ed-muted); }
 
 /* the copyright, small, just before the buttons at the right end of the status line */
-.ed-copyright { position: relative; flex: none; margin-left: auto; font-size: 0.7rem; color: #94a3b8; white-space: nowrap; }
+.ed-copyright { position: relative; flex: none; margin-inline-start: auto; font-size: 0.7rem; color: #94a3b8; white-space: nowrap; }
 /* clicked: what this build is (components/BuildInfo.vue), in a card above it */
 .ed-copyright-btn { padding: 0; border: none; background: none; color: inherit; font: inherit; cursor: pointer; }
 .ed-copyright-btn:hover { color: #475569; text-decoration: underline; }
 .ed-build {
-    position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 50; min-width: 20rem; padding: 0.7rem 0.8rem;
+    position: absolute; inset-inline-end: 0; bottom: calc(100% + 8px); z-index: 50; min-width: 20rem; padding: 0.7rem 0.8rem;
     border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
     color: #334155; font-size: 0.78rem; white-space: normal;
 }
@@ -1377,7 +1377,7 @@
 .ed-build dt { font-weight: 400; color: #64748b; }
 .ed-build dd { margin: 0; font-variant-numeric: tabular-nums; }
 .ed-build code { color: #1d4ed8; }
-.ed-build-dirty { margin-left: 0.4rem; color: #d97706; }
+.ed-build-dirty { margin-inline-start: 0.4rem; color: #d97706; }
 .ed-build-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid #f1f5f9; }
 .ed-build-foot a, .ed-build-foot .btn-link { font-size: 0.75rem; }
 @media (max-width: 1280px) {
@@ -1409,24 +1409,24 @@
     white-space: nowrap;
     box-shadow: none;
 }
-.ed-pick-keys { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: auto; padding: 0.3rem 0.5rem; border: none; border-radius: 7px; background: transparent; color: #475569; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.ed-pick-keys { display: inline-flex; align-items: center; gap: 0.4rem; margin-inline-end: auto; padding: 0.3rem 0.5rem; border: none; border-radius: 7px; background: transparent; color: #475569; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
 .ed-pick-keys:hover { background: #f1f5f9; color: #1d4ed8; }
 @media (max-width: 600px) { .ed-keys { grid-template-columns: 1fr; } }
 
 /* the selected victim's place along its wall */
 .ed-along-row { display: flex; align-items: center; gap: 0.6rem; }
 .ed-along-range { flex: 1 1 auto; min-width: 0; accent-color: #2563eb; }
-.ed-along-value { flex: none; min-width: 4.2rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ed-text); }
+.ed-along-value { flex: none; min-width: 4.2rem; text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ed-text); }
 
 /* the language button's list (components/LangMenu.vue) */
 .ed-lang-wrap { position: relative; display: inline-flex; }
 .ed-lang-menu {
-    position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 50; min-width: 9rem; padding: 0.3rem;
+    position: absolute; inset-inline-end: 0; bottom: calc(100% + 6px); z-index: 50; min-width: 9rem; padding: 0.3rem;
     border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
 }
 .ed-lang-item {
     display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.35rem 0.6rem; border: none; border-radius: 6px;
-    background: transparent; color: #334155; font-size: 0.8rem; text-align: left; white-space: nowrap; cursor: pointer;
+    background: transparent; color: #334155; font-size: 0.8rem; text-align: start; white-space: nowrap; cursor: pointer;
 }
 .ed-lang-item:hover { background: #f1f5f9; }
 .ed-lang-item.active { color: #1d4ed8; font-weight: 600; }
@@ -1456,7 +1456,7 @@
 /* as wide as its widest year (a draft's badge too), so the rule books' links line up on the right;
    the lead wraps to that width and does not widen it */
 .ed-rules-menu {
-    position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; width: max-content; min-width: 19rem; padding: 0.4rem;
+    position: absolute; inset-inline-start: 0; top: calc(100% + 6px); z-index: 60; width: max-content; min-width: 19rem; padding: 0.4rem;
     border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
 }
 .ed-rules-lead { width: 0; min-width: calc(100% - 0.8rem); margin: 0.2rem 0.4rem 0.4rem; font-size: 0.72rem; color: #64748b; line-height: 1.5; white-space: normal; }
@@ -1464,21 +1464,21 @@
 .ed-rules-item:hover:not(.soon) { background: #f1f5f9; }
 .ed-rules-item button {
     display: flex; align-items: center; gap: 0.5rem; flex: 1 1 auto; padding: 0.4rem 0.5rem; border: none;
-    background: transparent; color: #334155; font-size: 0.82rem; text-align: left; white-space: nowrap; cursor: pointer;
+    background: transparent; color: #334155; font-size: 0.82rem; text-align: start; white-space: nowrap; cursor: pointer;
 }
 .ed-rules-item.active button { color: #1d4ed8; font-weight: 600; }
 .ed-rules-item button .fa-check { font-size: 0.7rem; }
 .ed-rules-item a { flex: none; padding: 0 0.5rem; font-size: 0.72rem; color: #64748b; white-space: nowrap; }
-.ed-rules-item a .fas { margin-right: 0.25rem; }
+.ed-rules-item a .fas { margin-inline-end: 0.25rem; }
 .ed-rules-item a:hover { color: #1d4ed8; }
 .ed-rules-item.soon button { color: #94a3b8; cursor: not-allowed; }
 /* a year whose rules are a draft */
 .ed-rules-draft { flex: none; padding: 0.02rem 0.4rem; border-radius: 999px; background: #fef3c7; color: #b45309; font-size: 0.66rem; font-weight: 600; white-space: nowrap; }
-.ed-rules-btn .ed-rules-draft { margin-left: 0.15rem; }
-.ed-rules-soon { flex: none; margin-right: 0.5rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: #fef3c7; color: #b45309; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+.ed-rules-btn .ed-rules-draft { margin-inline-start: 0.15rem; }
+.ed-rules-soon { flex: none; margin-inline-end: 0.5rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: #fef3c7; color: #b45309; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
 
 /* the start screen: the year of the rules a new map is made with */
-.ed-empty-rules { margin: 0.2rem 0 0.9rem; text-align: left; }
+.ed-empty-rules { margin: 0.2rem 0 0.9rem; text-align: start; }
 .ed-empty-rules-label { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; font-size: 0.8rem; font-weight: 600; color: #334155; }
 .ed-empty-rules-label .fa-book { color: #2563eb; }
 .ed-empty-rules-choices { display: flex; gap: 0.4rem; }
@@ -1493,7 +1493,7 @@
 .ed-empty-rules-choices button.soon .ed-rules-soon { margin: 0; }
 /* a draft year: its badge on the top right corner of the choice, so the choice keeps to one line */
 .ed-empty-rules-choices button { position: relative; white-space: nowrap; }
-.ed-empty-rules-choices .ed-rules-draft { position: absolute; top: -0.6rem; right: -0.4rem; box-shadow: 0 0 0 2px #fff; }
+.ed-empty-rules-choices .ed-rules-draft { position: absolute; top: -0.6rem; inset-inline-end: -0.4rem; box-shadow: 0 0 0 2px #fff; }
 .ed-empty-rules-note { display: block; margin-top: 0.35rem; font-size: 0.7rem; color: #94a3b8; line-height: 1.5; }
 
 /* a smiley victim's face in the panels: its square, as tall as the text; on a badge, the face and
@@ -1516,7 +1516,7 @@
     margin: 0; padding: 0.75rem 1rem; border: 1px solid var(--ed-line); border-radius: 12px; background: #fff;
     font-size: 0.85rem; font-weight: 600; line-height: 1.8; font-variant-numeric: tabular-nums;
 }
-.ed-small-size .fas { margin-right: 0.45rem; color: var(--ed-accent); }
+.ed-small-size .fas { margin-inline-end: 0.45rem; color: var(--ed-accent); }
 .ed-small-size span { font-weight: 400; color: var(--ed-muted); }
 
 /* the floor tool's obstacle: its shape, sizes, turn and place */
@@ -1534,5 +1534,15 @@
 
 /* a size, a turn or a number of sides typed beside its slider */
 .ed-obstacle-num { flex: none; display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.75rem; color: var(--ed-muted, #64748b); }
-.ed-obstacle-num input { width: 4.2rem; padding: 0.1rem 0.3rem; text-align: right; font-variant-numeric: tabular-nums; }
+.ed-obstacle-num input { width: 4.2rem; padding: 0.1rem 0.3rem; text-align: end; font-variant-numeric: tabular-nums; }
 .ed-obstacle-num span { min-width: 1.2rem; }
+
+/* Right to left (a language whose dir is rtl, i18n.ts): the properties above are logical, so the
+   page turns by itself; what they do not turn is here. The map, the rotation dial and the colour
+   picker are pictures of the field and stay as they are. */
+/* the arrows of the guide's buttons (on, back) point the other way; arrows that are pictures (an
+   obstacle's or a room 4 shape's icon) do not */
+[dir="rtl"] .ed-flip { transform: scaleX(-1); }
+/* (the map's canvases are dir="ltr": a canvas's text takes its direction) */
+/* sizes, keys and code are left to right in any text */
+.ed-zoom, .ed-size-cm, .ed-tool-key, code, kbd { unicode-bidi: isolate; }

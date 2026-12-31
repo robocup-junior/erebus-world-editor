@@ -590,8 +590,8 @@ onBeforeUnmount(function () {
           <!-- Scrolling view: the picture is sized by the zoom -->
           <div class="r4-viewport" :class="{ panning: r4.panning }">
             <div class="r4-stage" ref="stage" :class="'tool-' + r4.tool">
-              <canvas class="r4-main"></canvas>
-              <canvas class="r4-over"></canvas>
+              <canvas class="r4-main" dir="ltr"></canvas>
+              <canvas class="r4-over" dir="ltr"></canvas>
             </div>
           </div>
 

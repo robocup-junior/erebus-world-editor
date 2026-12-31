@@ -11,6 +11,8 @@
 // To add a language: its file in src/lang (a copy of en.json, translated; test/lang.test.ts checks
 // it has every key with the same parameters), and a line in LANGUAGES with the flag of the country
 // most taken for it (flag-icons). The language menu shows each language by its own name and flag.
+// A language written right to left is also in RTL: the page's dir follows the language, and the
+// styles are logical (margin-inline-start, ...), so the page turns with it.
 //
 // Only English (what a missing text falls back to) is part of the page's script; each other
 // language is a file of its own, loaded when it is chosen (loadLang) - the page waits for the one it
@@ -30,6 +32,7 @@ import flagTr from 'flag-icons/flags/4x3/tr.svg?url';
 import flagId from 'flag-icons/flags/4x3/id.svg?url';
 import flagTh from 'flag-icons/flags/4x3/th.svg?url';
 import flagHk from 'flag-icons/flags/4x3/hk.svg?url';
+import flagIr from 'flag-icons/flags/4x3/ir.svg?url';
 
 // The languages, in the order the language menu lists them - by their own names, as language menus
 // usually are: Latin script alphabetically, then the others by their characters: code (BCP 47, also
@@ -44,6 +47,7 @@ export const LANGUAGES = [
     { code: 'pt-BR', name: 'Português (Brasil)', flag: flagBr },
     { code: 'tr', name: 'Türkçe', flag: flagTr },
     { code: 'th', name: 'ไทย', flag: flagTh },
+    { code: 'fa', name: 'فارسی', flag: flagIr },
     { code: 'zh-CN', name: '中文（简体）', flag: flagCn },
     { code: 'zh-Hant', name: '中文（繁體）', flag: flagHk },
     { code: 'ja', name: '日本語', flag: flagJp },
@@ -53,6 +57,27 @@ export type Lang = typeof LANGUAGES[number]['code'];
 // for a text not in the chosen language yet
 const FALLBACK: Lang = 'en';
 const LANG_KEY = KEPT.lang;
+
+// The languages written right to left (by the language part of their code)
+const RTL = ['ar', 'fa', 'he', 'ur'];
+export function dirOf(l: string): 'rtl' | 'ltr' {
+    return RTL.indexOf(l.toLowerCase().split('-')[0]) >= 0 ? 'rtl' : 'ltr';
+}
+
+// Numbers put into a Persian text are written in Persian digits (۰-۹), as the text's own are
+const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+export function faDigits(s: string): string {
+    return s.replace(/[0-9]/g, function (d) { return FA_DIGITS[+d]; });
+}
+// the language the texts are being written in (the compiler is not told it)
+let writing: string = FALLBACK;
+
+// The page's language and direction
+function mark(l: Lang): void {
+    writing = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = dirOf(l);
+}
 
 function known(code: string | null | undefined): Lang | null {
     if (!code) return null;
@@ -71,7 +96,8 @@ const compile: MessageCompiler = function (message) {
     return function (ctx: MessageContext) {
         return text.replace(/\{\{\s*(\w+)\s*\}\}/g, function (m, name: string) {
             const v = ctx.named(name);
-            return v === undefined || v === null ? '' : String(v);
+            if (v === undefined || v === null) return '';
+            return writing === 'fa' ? faDigits(String(v)) : String(v);
         });
     };
 };
@@ -89,8 +115,10 @@ function preferred(): Lang {
 
 carryOver();
 const start = preferred();
-// told to the browser at once, so kanji are drawn with Japanese glyph shapes
+// told to the browser at once, so kanji are drawn with Japanese glyph shapes (and the page turns at
+// once for a language written right to left)
 document.documentElement.lang = start;
+document.documentElement.dir = dirOf(start);
 
 // the languages' files, each loaded when first asked for (English is here already)
 const FILES = import.meta.glob<{ default: Record<string, any> }>(['./lang/*.json', '!./lang/en.json']);
@@ -148,10 +176,11 @@ function texts(l: Lang): Promise<void> {
 // The language the page starts in, once its texts are there (English, if they would not load)
 export function loadLang(): Promise<void> {
     return texts(start).then(function () {
+        mark(start);
         i18n.global.locale.value = start;
     }, function (err) {
         console.warn(err);
-        document.documentElement.lang = FALLBACK;
+        mark(FALLBACK);
     });
 }
 
@@ -159,8 +188,8 @@ export function loadLang(): Promise<void> {
 // load leaves the page as it is)
 export function setLang(l: Lang): Promise<void> {
     return texts(l).then(function () {
+        mark(l);
         i18n.global.locale.value = l;
-        document.documentElement.lang = l;
         try { window.localStorage.setItem(LANG_KEY, l); } catch (e) { /* storage off */ }
     }, function (err) { console.warn(err); });
 }

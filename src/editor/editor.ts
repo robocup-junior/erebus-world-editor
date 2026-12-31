@@ -25,7 +25,7 @@ import * as FaIcons from '../room4/faIcons';
 import type { MapData, Room4Token } from '../lib/types';
 import type { Problem, Region, Where, VictimInfo, Clip, Show } from '../lib/model';
 import type { TourStep, TourEnv, CreatorApi, Rect, StepState } from '../lib/tour';
-import { i18n, t, lang, setLang, setRuleTexts, type Lang } from '../i18n';
+import { i18n, t, lang, dirOf, setLang, setRuleTexts, type Lang } from '../i18n';
 import { tick, digest, apply, later, cancel, applyAsync } from './runtime';
 
 const TILE = 12;
@@ -347,11 +347,14 @@ export function createEditor() {
         stageEl = parts.stage;
         view = View.create(canvas, {
             onView: function (v) { later(function () { S.zoom = v.zoom; }); },
-            // the checks card floats at the top right of the map: fit the map beside it while it is open
+            // the checks card floats at the map's inline end: fit beside it while it is open
             fitInset: function () {
-                const card = document.querySelector('.ed-checks');
-                if (!card || ui.checksFolded) return 0;
-                return card.getBoundingClientRect().width + 24;
+                const card = stageEl.querySelector('.ed-checks');
+                if (!card || ui.checksFolded) return null;
+                return {
+                    side: dirOf(lang()) === 'rtl' ? 'left' : 'right',
+                    width: card.getBoundingClientRect().width + 24
+                };
             },
             overlay: drawOverlay,
             underlay: drawLinear,
@@ -382,7 +385,12 @@ export function createEditor() {
     function switchLang(code: Lang) {
         setLang(code);
     }
-    watch(function () { return i18n.global.locale.value; }, function () { S.lang = lang(); changed(); digest(); });
+    watch(function () { return i18n.global.locale.value; }, function (now, was) {
+        S.lang = lang();
+        changed();
+        digest();
+        if (map && dirOf(now) !== dirOf(was)) later(function () { view.fitIfAuto(); });
+    });
 
     // ---- the map, undo and redo --------------------------------------------------------------------
 
@@ -3210,7 +3218,10 @@ export function createEditor() {
             if (!tourLook()) return;
             e.preventDefault();
             e.stopPropagation();
-            const go = ({ arrowright: 1, enter: 1, ' ': 1, arrowleft: -1 } as Record<string, number>)[e.key.toLowerCase()];
+            // the arrow keys go the way the arrows on the buttons point: on is left, right to left
+            const on = document.documentElement.dir === 'rtl' ? 'arrowleft' : 'arrowright';
+            const back = on === 'arrowleft' ? 'arrowright' : 'arrowleft';
+            const go = ({ [on]: 1, enter: 1, ' ': 1, [back]: -1 } as Record<string, number>)[e.key.toLowerCase()];
             if (go) apply(function () { tourGo(go); });
             else if (e.key === 'Escape') apply(endTour);
         }, true);

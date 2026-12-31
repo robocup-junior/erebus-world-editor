@@ -11,8 +11,8 @@ const lang = (l: string) => JSON.parse(fs.readFileSync(path.join(__dirname, `../
 const page = fs.readFileSync(path.join(__dirname, '../src/App.vue'), 'utf8');
 const creator = fs.readFileSync(path.join(__dirname, '../src/room4/Room4Creator.vue'), 'utf8');
 
-test('every step has a title and a text in Japanese and English, a lesson step with a goal says what to do', () => {
-  for (const l of ['ja', 'en']) {
+test('every step has a title and a text in Japanese, English and Persian, a lesson step with a goal says what to do', () => {
+  for (const l of ['ja', 'en', 'fa']) {
     const d = lang(l);
     for (const s of T.STEPS) assert.ok(d.tour.steps[s.id] && d.tour.steps[s.id].title && d.tour.steps[s.id].body, `${l}: tour ${s.id}`);
     for (const s of T.LESSON) {
@@ -26,7 +26,7 @@ test('every step has a title and a text in Japanese and English, a lesson step w
 });
 
 test('the guide talks about this editor only', () => {
-  for (const l of ['ja', 'en']) {
+  for (const l of ['ja', 'en', 'fa']) {
     const text = JSON.stringify([lang(l).tour.steps, lang(l).tour.chapters, lang(l).lesson.steps]);
     for (const word of ['今までのエディタ', 'classic', 'preset', 'プリセット', 'β']) assert.ok(!text.includes(word), `${l}: ${word}`);
   }

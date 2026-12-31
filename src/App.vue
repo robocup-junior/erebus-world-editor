@@ -93,7 +93,7 @@ onMounted(function () {
         </span></span>
         <div class="ed-name">
           <i class="fas fa-map ed-name-icon"></i>
-          <input class="ed-name-input" v-if="S.map" type="text" :value="S.map.name" @input="rename" :placeholder="t('map.name')" :aria-label="t('map.name')">
+          <input class="ed-name-input" v-if="S.map" type="text" dir="auto" :value="S.map.name" @input="rename" :placeholder="t('map.name')" :aria-label="t('map.name')">
           <span class="ed-name-empty" v-if="!S.map">{{ t('file.noMap') }}</span>
         </div>
         <RulesMenu v-if="S.map" :year="S.ruleYear" :years="S.ruleYears" :upcoming="S.upcomingYears" @pick="E.changeRules"></RulesMenu>
@@ -160,7 +160,7 @@ onMounted(function () {
           <button class="ed-btn icon" type="button" @click="E.zoomOut()" :title="t('common.zoomOut')">
             <i class="fas fa-search-minus"></i>
           </button>
-          <span class="ed-zoom">{{ fixed(S.zoom, 1) }} px/cm</span>
+          <span class="ed-zoom" dir="ltr">{{ fixed(S.zoom, 1) }} px/cm</span>
           <button class="ed-btn icon" type="button" @click="E.zoomIn()" :title="t('common.zoomIn')">
             <i class="fas fa-search-plus"></i>
           </button>
@@ -169,7 +169,7 @@ onMounted(function () {
           </button>
         </div>
         <button class="ed-export" type="button" @click="E.exportWorld()" :disabled="!S.map || S.exporting" :class="{ blocked: S.blocking, working: S.exporting }" :aria-busy="S.exporting" :title="S.exporting ? t('export.working') : S.blocking ? t('export.blocked') : t('export.button')">
-          <i class="fas" :class="S.exporting ? 'fa-spinner fa-spin' : 'fa-globe'"></i>.wbt
+          <i class="fas" :class="S.exporting ? 'fa-spinner fa-spin' : 'fa-globe'"></i><span dir="ltr">.wbt</span>
         </button>
       </header>
       <div class="ed-body">
@@ -224,7 +224,7 @@ onMounted(function () {
             <div class="ed-size-box" :class="{ fresh: S.ui.freshMap }">
               <div class="ed-size-head">
                 <span class="ed-size-title">{{ t('map.size.title') }}</span>
-                <span class="ed-size-cm">{{ 12 * S.map.width }} × {{ 12 * S.map.length }} cm</span>
+                <span class="ed-size-cm" dir="ltr">{{ 12 * S.map.width }} × {{ 12 * S.map.length }} cm</span>
               </div>
               <!-- one grid for both rows: the names' column is as wide as the longer name, in every language -->
               <div class="ed-size-rows">
@@ -400,7 +400,7 @@ onMounted(function () {
           </div>
         </aside>
         <main class="ed-stage" id="edStage" ref="stageEl" :class="'tool-' + S.ui.tool">
-          <canvas id="edCanvas" ref="canvasEl" @dblclick="E.canvasDblClick"></canvas>
+          <canvas id="edCanvas" ref="canvasEl" dir="ltr" @dblclick="E.canvasDblClick"></canvas>
           <section class="ed-checks" v-if="S.map" :class="{ folded: S.ui.checksFolded, ok: !S.problems.length, bad: S.blocking }">
             <header class="ed-checks-head" @click="S.ui.checksFolded = !S.ui.checksFolded" :title="t(S.ui.checksFolded ? 'checks.open' : 'checks.fold')">
               <i class="fas" :class="!S.problems.length ? 'fa-check-circle ok' : S.blocking ? 'fa-times-circle bad' : 'fa-exclamation-triangle warn'"></i>
@@ -458,7 +458,7 @@ onMounted(function () {
               <button class="ed-empty-tour" type="button" @click="E.openGuidePick()">
                 <i class="fas fa-graduation-cap"></i>
                 <span><strong>{{ t('guide.empty.title') }}</strong><small>{{ t('guide.empty.note') }}</small></span>
-                <i class="fas fa-chevron-right"></i>
+                <i class="fas fa-chevron-right ed-flip"></i>
               </button>
               <div class="ed-error" v-if="S.error">{{ t(S.error, S.errorParams) }}</div>
             </div>
@@ -554,7 +554,7 @@ onMounted(function () {
         </div>
         <div class="ed-pick-foot">
           <button class="ed-pick-keys" type="button" v-if="S.ui.guidePick === 'main'" @click="E.openGuidePick('keys')"><i class="far fa-keyboard"></i>{{ t('guide.keys.open') }}<kbd>?</kbd></button>
-          <button class="ed-pick-keys" type="button" v-if="S.ui.guidePick === 'keys'" @click="E.openGuidePick('main')"><i class="fas fa-arrow-left"></i>{{ t('guide.keys.back') }}</button>
+          <button class="ed-pick-keys" type="button" v-if="S.ui.guidePick === 'keys'" @click="E.openGuidePick('main')"><i class="fas fa-arrow-left ed-flip"></i>{{ t('guide.keys.back') }}</button>
           <button class="ed-tour-skip" type="button" @click="E.closeGuidePick()">{{ t(S.ui.guidePick === 'keys' ? 'common.close' : 'guide.pick.later') }}</button>
         </div>
       </div>
@@ -607,7 +607,7 @@ onMounted(function () {
           <span><strong>{{ t(S.tour.done ? 'guide.lesson.done' : 'guide.lesson.todo') }}</strong>{{ E.tourTask() }}</span>
         </div>
         <button class="ed-tour-inner" type="button" v-if="S.tour.kind === 'tour' && E.tourStep()!.id === 'room4' && E.room4Ready()" @click="E.tourRoom4Inside()">
-          <i class="fas fa-paint-brush"></i><span>{{ t('guide.tour.room4Inside') }}</span><i class="fas fa-chevron-right"></i>
+          <i class="fas fa-paint-brush"></i><span>{{ t('guide.tour.room4Inside') }}</span><i class="fas fa-chevron-right ed-flip"></i>
         </button>
         <div class="ed-tour-closed" v-if="E.tourCreatorOver()">
           <i class="fas fa-info-circle"></i>
@@ -627,7 +627,7 @@ onMounted(function () {
           <button class="ed-tour-skip" type="button" v-if="E.tourLook() && S.tour.i < S.tour.steps.length - 1" @click="E.endTour()">{{ t('guide.nav.skip') }}</button>
           <span class="ed-spacer"></span>
           <button class="ed-tour-nav" type="button" v-if="S.tour.i > 0" @click="E.tourGo(-1)" :title="t('guide.nav.back')">
-            <i class="fas fa-arrow-left"></i>
+            <i class="fas fa-arrow-left ed-flip"></i>
           </button>
           <button class="ed-tour-nav auto" type="button" v-if="E.tourStep()!.auto && !S.tour.done" @click="E.tourDoIt()" :disabled="E.tourCreatorClosed()">
             <i class="fas fa-magic mr-1"></i>{{ t('guide.lesson.doIt') }}
@@ -636,7 +636,7 @@ onMounted(function () {
             <span v-if="S.tour.i === 0">{{ t('guide.nav.begin') }}</span>
             <span v-if="S.tour.i > 0 && S.tour.i < S.tour.steps.length - 1">{{ t('guide.nav.next') }}</span>
             <span v-if="S.tour.i === S.tour.steps.length - 1">{{ t('guide.nav.finish') }}</span>
-            <i class="fas ml-1" :class="S.tour.i === S.tour.steps.length - 1 ? 'fa-check' : 'fa-arrow-right'"></i>
+            <i class="fas ml-1 ed-flip" :class="S.tour.i === S.tour.steps.length - 1 ? 'fa-check' : 'fa-arrow-right'"></i>
           </button>
         </div>
         <div class="ed-tour-back" v-if="S.tour.outer">

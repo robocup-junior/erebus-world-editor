@@ -13,7 +13,7 @@
 
 .modal-header .modal-title i {
     color: #3b82f6;
-    margin-right: 0.5rem;
+    margin-inline-end: 0.5rem;
 }
 
 .modal-body {
@@ -228,6 +228,10 @@
     color: #64748b;
 }
 
+/* The turn's steps and its number are a control of the dial, laid out as it is (the step back on
+   the left) in any language */
+.rot-value { direction: ltr; }
+
 /* Centre the number itself; the degree sign hangs outside so it doesn't push the number left */
 .rot-presets button {
     display: inline-flex;
@@ -335,7 +339,7 @@
     font-weight: 600;
 }
 
-.r4-seg button + button { border-left: 1px solid #e2e8f0; }
+.r4-seg button + button { border-inline-start: 1px solid #e2e8f0; }
 .r4-seg button.active { background: #1d4ed8; color: #fff; }
 
 .r4-switch {
@@ -365,7 +369,7 @@
     content: '';
     position: absolute;
     top: 2px;
-    left: 2px;
+    inset-inline-start: 2px;
     width: 13px;
     height: 13px;
     border-radius: 50%;
@@ -376,6 +380,7 @@
 
 .r4-switch input:checked + .r4-switch-track { background: #3b82f6; }
 .r4-switch input:checked + .r4-switch-track::after { transform: translateX(13px); }
+[dir="rtl"] .r4-switch input:checked + .r4-switch-track::after { transform: translateX(-13px); }
 
 /* Stamp palette */
 .r4-stamps {
@@ -393,7 +398,7 @@
 }
 
 .r4-stamp-group-label {
-    margin-right: 2px;
+    margin-inline-end: 2px;
     font-size: 0.72rem;
     font-weight: 700;
     color: #94a3b8;
@@ -823,7 +828,7 @@
 }
 
 .r4-more summary::-webkit-details-marker { display: none; }
-.r4-more summary::after { content: '\f078'; font: 900 0.6rem 'Font Awesome 7 Free'; margin-left: auto; color: #94a3b8; transition: transform 0.15s; }
+.r4-more summary::after { content: '\f078'; font: 900 0.6rem 'Font Awesome 7 Free'; margin-inline-start: auto; color: #94a3b8; transition: transform 0.15s; }
 .r4-more[open] summary::after { transform: rotate(180deg); }
 .r4-more summary:hover { color: #1d4ed8; }
 
@@ -952,13 +957,13 @@
 }
 
 .r4-status-note { color: #94a3b8; }
-.r4-status-note i { margin-right: 0.25rem; }
+.r4-status-note i { margin-inline-end: 0.25rem; }
 
 .r4-status-legend {
     display: inline-flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-left: auto;
+    margin-inline-start: auto;
     color: #94a3b8;
 }
 
@@ -989,9 +994,9 @@
 
     .r4-rail-group + .r4-rail-group {
         padding-top: 0;
-        padding-left: 6px;
+        padding-inline-start: 6px;
         border-top: 0;
-        border-left: 1px solid #e2e8f0;
+        border-inline-start: 1px solid #e2e8f0;
     }
 }
 
@@ -1107,7 +1112,7 @@
 
 .r4-rail-key {
     position: absolute;
-    right: 2px;
+    inset-inline-end: 2px;
     bottom: 0;
     font-size: 0.55rem;
     font-weight: 700;
@@ -1244,8 +1249,8 @@
         position: absolute;
         top: 0;
         /* starts where the picture starts: body padding 12 + rail 46 + panel 264 and their gaps */
-        left: 346px;
-        right: 110px;
+        inset-inline-start: 346px;
+        inset-inline-end: 110px;
         width: auto;
         height: 50px;
         flex-wrap: nowrap;
@@ -1264,8 +1269,8 @@
 }
 
 .rot-input input[type="number"] {
-    padding-right: 16px;
-    padding-left: 16px;
+    padding-inline-end: 16px;
+    padding-inline-start: 16px;
     -moz-appearance: textfield;
 }
 
@@ -1277,7 +1282,7 @@
 
 .rot-input .rot-unit {
     position: absolute;
-    right: 8px;
+    inset-inline-end: 8px;
     top: 50%;
     transform: translateY(-50%);
     margin: 0;
@@ -1358,8 +1363,8 @@
 
 /* the room 4 creator from the editor: the guide and the language at the right end of its status
    line, the legend before them */
-.ed-r4-full .r4-status-tools { display: inline-flex; align-items: center; gap: 0.25rem; order: 99; flex: none; padding-left: 0.75rem; border-left: 1px solid #e2e8f0; }
-.ed-r4-full .r4-status-legend { margin-left: auto; }
+.ed-r4-full .r4-status-tools { display: inline-flex; align-items: center; gap: 0.25rem; order: 99; flex: none; padding-inline-start: 0.75rem; border-inline-start: 1px solid #e2e8f0; }
+.ed-r4-full .r4-status-legend { margin-inline-start: auto; }
 
 /* the room 4 creator's tip by the pointer: over everything (the creator, the guide), whole */
 .r4-tip {

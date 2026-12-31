@@ -64,7 +64,7 @@ body {
   font-weight: 400;
   line-height: 1.5;
   color: #212529;
-  text-align: left;
+  text-align: start;
   background-color: #fff;
 }
 
@@ -864,11 +864,11 @@ input[type="button"].btn-block {
 }
 
 .mr-1 {
-  margin-right: 0.25rem !important;
+  margin-inline-end: 0.25rem !important;
 }
 
 .ml-1 {
-  margin-left: 0.25rem !important;
+  margin-inline-start: 0.25rem !important;
 }
 
 .mt-2 {
@@ -876,7 +876,7 @@ input[type="button"].btn-block {
 }
 
 .mr-2 {
-  margin-right: 0.5rem !important;
+  margin-inline-end: 0.5rem !important;
 }
 
 .mt-3 {
