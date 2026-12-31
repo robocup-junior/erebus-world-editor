@@ -2017,7 +2017,7 @@ function problems(map: MapData, picture?: Room4Picture | null): Problem[] {
         }
     }
     if (type >= 2) out.push({ key: 'presetNotSupported', block: true, at: regionAt, show: { tiles: tilesOf(4) } });
-    // tiles that are two or more of a swamp, a hole, a checkpoint, the start and a passage (5.6.10.b.iii),
+    // tiles with more than one exclusive kind (5.6.10.b.iii),
     // and passage tiles open on more than two sides: one way in and one way out (3.3.4)
     const twoKinds: number[][] = [], openPassages: number[][] = [], misplacedObstacles: number[][] = [];
     const fits = W.robotFits(map);
@@ -2075,7 +2075,7 @@ function problems(map: MapData, picture?: Room4Picture | null): Problem[] {
         }
     }
     if (floating.length) out.push({ key: 'victimNoWall', params: { count: floating.length }, at: floating[0], show: { points: floating } });
-    // victims in a passage between rooms (a passage put where they were): there are none (rule 3.7.2)
+    // wall tokens left in a passage when the passage was added
     const inPassage = allVictims(map).filter(function (w) { return isPassage(map, w.x, w.y); }).map(function (w) { return victimPlace(map, w).at; });
     if (inPassage.length) out.push({ key: 'victimInPassage', params: { count: inPassage.length }, block: true, at: inPassage[0], show: { points: inPassage } });
     // victims moved along their wall where they no longer fit (a wall or another victim came there)

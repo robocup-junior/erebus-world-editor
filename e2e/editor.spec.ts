@@ -115,11 +115,11 @@ test('a screen too small: the notice, nothing taken behind it, and the editor ba
     await shot(page, 'mapA-open');
 });
 
-test('the start screen asks the year of the rules: 2027 (a draft) chosen, 2026 to choose; a new map is of the year chosen', async ({ page }) => {
+test('the start screen asks the year of the rules: 2027 chosen, 2026 to choose; a new map is of the year chosen', async ({ page }) => {
     await boot(page);
     const choices = page.locator('.ed-empty-rules-choices button');
     await expect(choices.filter({ hasText: '2027' })).toHaveAttribute('aria-checked', 'true');
-    await expect(choices.filter({ hasText: '2027' }).locator('.ed-rules-draft')).toBeVisible();
+    await expect(choices.filter({ hasText: '2027' }).locator('.ed-rules-draft')).toHaveCount(0);
     await expect(choices.filter({ hasText: '2026' }).locator('.ed-rules-draft')).toHaveCount(0);
     await expect(page.locator('.ed-title')).not.toContainText('2026');
     await choices.filter({ hasText: '2026' }).click();
@@ -146,7 +146,7 @@ test('the year of the rules chosen is kept: chosen again on the next visit, also
     expect(await page.evaluate(() => localStorage.getItem('erebusEditor.rulesYear'))).toBe('2027');
 });
 
-test('the rules menu: the map\'s year, its rule book, and 2027 (a draft) to switch to, asked first', async ({ page }) => {
+test('the rules menu: the map\'s year, its rule book, and 2027 to switch to, asked first', async ({ page }) => {
     await boot(page);
     await openMap(page, 'mapA.json', { year: null });
     // a map file from before maps kept their year: of 2026, whatever year was chosen (2027)
@@ -156,8 +156,8 @@ test('the rules menu: the map\'s year, its rule book, and 2027 (a draft) to swit
     await shot(page, 'rules-menu');
     await expect(page.locator('.ed-rules-item.active a')).toHaveAttribute('href', /RCJRescueSimulation2026/);
     const y2027 = page.locator('.ed-rules-item', { hasText: '2027' });
-    await expect(y2027.locator('a')).toHaveAttribute('href', /RCJRescueSimulation2027-draft/);
-    await expect(y2027.locator('.ed-rules-draft')).toBeVisible();
+    await expect(y2027.locator('a')).toHaveAttribute('href', /RCJRescueSimulation2027-final/);
+    await expect(y2027.locator('.ed-rules-draft')).toHaveCount(0);
     await y2027.locator('button').click();
     await expect(page.locator('.ed-dialog')).toBeVisible();
     await page.locator('.ed-dialog-btn', { hasText: '切り替える' }).click();
@@ -189,7 +189,7 @@ test('the work kept opens only in the rules of its year: chosen first, switched 
     await expect(page.locator('.ed-rules-btn')).toContainText('2026');
 });
 
-test('2027: contact tiles on any tile, smiley victims', async ({ page }) => {
+test('2027: contact tiles inside or at the perimeter, smiley victims', async ({ page }) => {
     await boot(page);
     await page.locator('.ed-empty-actions .btn-primary').click();
     await settle(page, 400);
@@ -202,6 +202,33 @@ test('2027: contact tiles on any tile, smiley victims', async ({ page }) => {
     await click(page, 18, 1);
     await hover(page, 66, 2);
     await shot(page, 'contact-smiley-2027');
+});
+
+test('2027: export flags a draft contact tile on the start and can fix it', async ({ page }) => {
+    await boot(page);
+    const draft = {
+        name: 'Draft contact tiles', rules: 2027, width: 2, length: 1, time: 480,
+        startTile: { x: 1, y: 1, z: 0 },
+        cells: {
+            '1,1,0': { tile: { contact: true } },
+            '3,1,0': { tile: { contact: true } },
+            '0,1,0': { isWall: true }, '4,1,0': { isWall: true },
+            '1,0,0': { isWall: true }, '3,0,0': { isWall: true },
+            '1,2,0': { isWall: true }, '3,2,0': { isWall: true }
+        }
+    };
+    await page.locator('#edFile').setInputFiles({
+        name: 'draft.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(draft))
+    });
+    await expect(page.locator('.ed-name-input')).toHaveValue(draft.name);
+    await page.locator('.ed-export').click();
+    const dialog = page.locator('.ed-dialog');
+    await expect(dialog).toContainText('コンタクトタイル');
+    await expect(dialog).toContainText('5.6.10.b.iii');
+    const fix = dialog.getByRole('button', { name: '直せるものをすべて自動で直す' });
+    const world = await download(page, () => fix.click());
+    expect(world.text.match(/contact TRUE/g)).toHaveLength(1);
+    expect(world.text).toMatch(/start TRUE\s+[^}]*?contact FALSE/);
 });
 
 test('the β menu: the Erebus platform; the link to the classic editor of 2026, 2027 has none', async ({ page }) => {

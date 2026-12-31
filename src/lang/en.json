@@ -1144,10 +1144,19 @@
             },
             "checks": {
                 "problems": {
+                    "tileTwoKinds": "Some tiles are two or more of a hole, swamp, contact tile, checkpoint, obstacle, the start and a passage ({{count}}). A tile is only one of them (rule {{rule_oneKind}})",
+                    "victimInPassage": "Some wall tokens are in a passage between areas ({{count}}): there are none in the passages (rule {{rule_passageTokens}})",
                     "presetNotSupported": "Room 4 presets are not available in this editor (switch to custom)"
                 }
             },
             "status": {
+                "victim_passage": "No wall tokens go in a passage between areas (rule {{rule_passageTokens}})",
+                "passageTaken": "This tile is the start or a hole, swamp, contact tile, checkpoint or obstacle, so it cannot be a passage (rule {{rule_oneKind}})",
+                "floor_startTaken": "The start cannot go on a hole, swamp, contact tile, checkpoint, obstacle or passage: a tile is only one of them (rule {{rule_oneKind}})",
+                "floor_onStart": "{{floor}} cannot go on the start tile: a tile is only one of a hole, swamp, contact tile, checkpoint, obstacle, the start and a passage (rule {{rule_oneKind}})",
+                "floor_onPassage": "{{floor}} cannot go on a passage tile: a tile is only one of a hole, swamp, contact tile, checkpoint, obstacle, the start and a passage (rule {{rule_oneKind}})",
+                "floor_onObstacle": "{{floor}} cannot go on a tile with an obstacle: a tile is only one of a hole, swamp, contact tile, checkpoint, obstacle, the start and a passage (rule {{rule_oneKind}})",
+                "floor_obstacleTaken": "An obstacle cannot go on the start, a passage or a hole, swamp, contact tile or checkpoint: a tile is only one of them (rule {{rule_oneKind}})",
                 "floor_clear": "Click to take the floor off (hole, swamp, checkpoint, contact tile)"
             },
             "guide": {
@@ -1173,7 +1182,7 @@
                     "steps": {
                         "floor": {
                             "title": "Floor (F): checkpoints, holes, swamps, contact tiles, the start",
-                            "body": "Pick a kind and click a tile to give it that floor. Clicking again with the same kind takes it back.\nStart is one of the room 1 tiles: the robot starts its run there. None takes the floor off. A tile is only one of a hole, swamp, checkpoint, obstacle, the start and a passage (rule {{rule_oneKind}}).\nThe rules need a checkpoint on each passage into room 4, so it is put there by itself.\nA contact tile (cyan) is where the robot has its battery replaced after standing still on it for 5 seconds."
+                            "body": "Pick a kind and click a tile to give it that floor. Clicking again with the same kind takes it back.\nStart is one of the room 1 tiles: the robot starts its run there. None takes the floor off. A tile is only one of a hole, swamp, contact tile, checkpoint, obstacle, the start and a passage (rule {{rule_oneKind}}).\nThe rules need a checkpoint on each passage into room 4, so it is put there by itself.\nA contact tile (cyan) is where the robot has its battery replaced after standing still on it for 5 seconds."
                         },
                         "victim": {
                             "body": "Pick a kind in the panel (smiley victims - harmed a sad face, stable a neutral face, unharmed a happy face - and fake ones, cognitive targets of four types - flammable gas, poison, corrosive, organic peroxide - and a fake one) and click near a wall: it goes on the wall where you click.\nThey go on tile sides in room 1 (one per tile), on the faces of the 6 cm walls in rooms 2 and 3, and on two places on a curve (inside and outside). Drag a placed one to move it along its wall. Where one cannot go, the status line says why.\nTurn the dial (Set the turn) for its rotation, or choose Random for a new one each time. For a cognitive target, click a ring of the target and then a colour below; the sum of the rings gives its type.\nClick a victim with the same kind to select it, then change its turn, rings or place along its wall, or remove it. Clicking it with another kind changes its kind."

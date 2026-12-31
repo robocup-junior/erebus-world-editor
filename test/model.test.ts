@@ -69,13 +69,6 @@ test('a tile is one of a swamp, a hole, a checkpoint, the start and a passage, n
   assert.ok(!map.cells['1,3,0'].tile!.checkpoint && map.startTile.x === 1 && map.startTile.y === 3, 'the floor goes, the start stays');
 });
 
-test('contact tiles (2027) are not in that list: the start can be one', () => {
-  const map = M.newMap(3, 3, 2027);
-  M.setFloor(map, 1, 1, 'contact');
-  assert.ok(M.setFloor(map, 1, 1, 'start'));
-  assert.ok(!M.problems(map).some((p) => p.key === 'tileTwoKinds'));
-});
-
 test('a passage gets walls on two sides, one way in and one way out, and they go with it', () => {
   const map = M.newMap(4, 3, 2026);
   M.setFloor(map, 1, 5, 'start');

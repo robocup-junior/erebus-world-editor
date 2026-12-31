@@ -1144,10 +1144,19 @@
             },
             "checks": {
                 "problems": {
+                    "tileTwoKinds": "Einige Kacheln sind zwei oder mehr von Loch, Sumpf, Kontaktkachel, Checkpoint, Hindernis, Start und Durchgang ({{count}}). Eine Kachel ist nur eines davon (Regel {{rule_oneKind}})",
+                    "victimInPassage": "Einige Wandmarkierungen liegen in einem Durchgang zwischen Bereichen ({{count}}): In Durchgängen gibt es keine (Regel {{rule_passageTokens}})",
                     "presetNotSupported": "Vorlagen für Raum 4 sind in diesem Editor nicht verfügbar (wechsle zu benutzerdefiniert)"
                 }
             },
             "status": {
+                "victim_passage": "In einen Durchgang zwischen Bereichen kommen keine Wandmarkierungen (Regel {{rule_passageTokens}})",
+                "passageTaken": "Diese Kachel ist der Start oder ein Loch, ein Sumpf, eine Kontaktkachel, ein Checkpoint oder ein Hindernis und kann kein Durchgang sein (Regel {{rule_oneKind}})",
+                "floor_startTaken": "Der Start kann nicht auf ein Loch, einen Sumpf, eine Kontaktkachel, einen Checkpoint, ein Hindernis oder einen Durchgang: eine Kachel ist nur eines davon (Regel {{rule_oneKind}})",
+                "floor_onStart": "{{floor}} kann nicht auf die Startkachel: eine Kachel ist nur eines von Loch, Sumpf, Kontaktkachel, Checkpoint, Hindernis, Start und Durchgang (Regel {{rule_oneKind}})",
+                "floor_onPassage": "{{floor}} kann nicht auf eine Durchgangskachel: eine Kachel ist nur eines von Loch, Sumpf, Kontaktkachel, Checkpoint, Hindernis, Start und Durchgang (Regel {{rule_oneKind}})",
+                "floor_onObstacle": "{{floor}} kann nicht auf eine Kachel mit Hindernis: eine Kachel ist nur eines von Loch, Sumpf, Kontaktkachel, Checkpoint, Hindernis, Start und Durchgang (Regel {{rule_oneKind}})",
+                "floor_obstacleTaken": "Ein Hindernis kann nicht auf den Start, einen Durchgang oder ein Loch, einen Sumpf, eine Kontaktkachel oder einen Checkpoint: eine Kachel ist nur eines davon (Regel {{rule_oneKind}})",
                 "floor_clear": "Klicke, um den Boden zu entfernen (Loch, Sumpf, Checkpoint, Kontaktkachel)"
             },
             "guide": {
@@ -1173,7 +1182,7 @@
                     "steps": {
                         "floor": {
                             "title": "Boden (F): Checkpoints, Löcher, Sümpfe, Kontaktkacheln, der Start",
-                            "body": "Wähle eine Art und klicke auf eine Kachel, um ihr diesen Boden zu geben. Erneut mit derselben Art klicken nimmt ihn zurück.\nStart ist eine der Kacheln von Raum 1: Dort beginnt der Roboter seinen Lauf. Keiner entfernt den Boden. Eine Kachel ist nur eines von Loch, Sumpf, Checkpoint, Hindernis, Start und Durchgang (Regel {{rule_oneKind}}).\nDie Regeln verlangen einen Checkpoint an jedem Durchgang in Raum 4, deshalb wird er von selbst gesetzt.\nEine Kontaktkachel (cyan) ist die Stelle, an der dem Roboter der Akku getauscht wird, nachdem er 5 Sekunden still darauf stand."
+                            "body": "Wähle eine Art und klicke auf eine Kachel, um ihr diesen Boden zu geben. Erneut mit derselben Art klicken nimmt ihn zurück.\nStart ist eine der Kacheln von Raum 1: Dort beginnt der Roboter seinen Lauf. Keiner entfernt den Boden. Eine Kachel ist nur eines von Loch, Sumpf, Kontaktkachel, Checkpoint, Hindernis, Start und Durchgang (Regel {{rule_oneKind}}).\nDie Regeln verlangen einen Checkpoint an jedem Durchgang in Raum 4, deshalb wird er von selbst gesetzt.\nEine Kontaktkachel (cyan) ist die Stelle, an der dem Roboter der Akku getauscht wird, nachdem er 5 Sekunden still darauf stand."
                         },
                         "victim": {
                             "body": "Wähle im Bereich eine Art (Smiley-Opfer – verletzt ein trauriges Gesicht, stabil ein neutrales, unverletzt ein fröhliches – und falsche, kognitive Ziele von vier Typen – entzündliches Gas, Gift, ätzend, organisches Peroxid – und ein falsches) und klicke nahe einer Wand: Es kommt an die Wand, wo du klickst.\nSie kommen an Kachelseiten in Raum 1 (eins pro Kachel), an die Flächen der 6-cm-Wände in den Räumen 2 und 3 und an zwei Plätze an einer Kurve (innen und außen). Ziehe ein gesetztes, um es entlang seiner Wand zu verschieben. Wo eins nicht hinkann, sagt die Statuszeile warum.\nDrehe am Drehregler (Feste Drehung) für seine Drehung, oder wähle Zufällig für jedes Mal eine neue. Für ein kognitives Ziel klicke einen Ring des Ziels an, dann unten eine Farbe; die Summe der Ringe ergibt den Typ.\nKlicke ein Opfer mit derselben Art an, um es auszuwählen, und ändere dann Drehung, Ringe oder Position entlang der Wand, oder entferne es. Ein Klick mit einer anderen Art ändert seine Art."

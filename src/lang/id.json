@@ -1144,10 +1144,19 @@
             },
             "checks": {
                 "problems": {
+                    "tileTwoKinds": "Ada petak yang menjadi dua atau lebih dari lubang, rawa, petak kontak, checkpoint, rintangan, start, dan lorong ({{count}}). Satu petak hanya salah satunya (aturan {{rule_oneKind}})",
+                    "victimInPassage": "Beberapa penanda dinding berada di lorong antar-area ({{count}}): di lorong tidak ada penanda dinding (aturan {{rule_passageTokens}})",
                     "presetNotSupported": "Preset ruang 4 tidak tersedia di editor ini (ganti ke kustom)"
                 }
             },
             "status": {
+                "victim_passage": "Tidak ada penanda dinding di lorong antar-area (aturan {{rule_passageTokens}})",
+                "passageTaken": "Petak ini adalah start atau lubang, rawa, petak kontak, checkpoint, atau rintangan, jadi tidak bisa menjadi lorong (aturan {{rule_oneKind}})",
+                "floor_startTaken": "Start tidak bisa di lubang, rawa, petak kontak, checkpoint, rintangan, atau lorong: satu petak hanya salah satunya (aturan {{rule_oneKind}})",
+                "floor_onStart": "{{floor}} tidak bisa di petak start: satu petak hanya salah satu dari lubang, rawa, petak kontak, checkpoint, rintangan, start, dan lorong (aturan {{rule_oneKind}})",
+                "floor_onPassage": "{{floor}} tidak bisa di petak lorong: satu petak hanya salah satu dari lubang, rawa, petak kontak, checkpoint, rintangan, start, dan lorong (aturan {{rule_oneKind}})",
+                "floor_onObstacle": "{{floor}} tidak bisa di petak yang ada rintangannya: satu petak hanya salah satu dari lubang, rawa, petak kontak, checkpoint, rintangan, start, dan lorong (aturan {{rule_oneKind}})",
+                "floor_obstacleTaken": "Rintangan tidak bisa di start, lorong, atau lubang, rawa, petak kontak, checkpoint: satu petak hanya salah satunya (aturan {{rule_oneKind}})",
                 "floor_clear": "Klik untuk menghapus lantai (lubang, rawa, checkpoint, petak kontak)"
             },
             "guide": {
@@ -1173,7 +1182,7 @@
                     "steps": {
                         "floor": {
                             "title": "Lantai (F): checkpoint, lubang, rawa, petak kontak, start",
-                            "body": "Pilih jenis dan klik petak untuk memberinya lantai itu. Klik lagi dengan jenis yang sama mengembalikannya.\nStart adalah salah satu petak ruang 1: robot memulai run dari sana. Tidak ada menghapus lantai. Satu petak hanya salah satu dari lubang, rawa, checkpoint, rintangan, start, dan lorong (aturan {{rule_oneKind}}).\nAturan mewajibkan checkpoint di setiap lorong menuju ruang 4, jadi dipasang di sana dengan sendirinya.\nPetak kontak (sian) adalah tempat baterai robot diganti setelah robot diam di atasnya selama 5 detik."
+                            "body": "Pilih jenis dan klik petak untuk memberinya lantai itu. Klik lagi dengan jenis yang sama mengembalikannya.\nStart adalah salah satu petak ruang 1: robot memulai run dari sana. Tidak ada menghapus lantai. Satu petak hanya salah satu dari lubang, rawa, petak kontak, checkpoint, rintangan, start, dan lorong (aturan {{rule_oneKind}}).\nAturan mewajibkan checkpoint di setiap lorong menuju ruang 4, jadi dipasang di sana dengan sendirinya.\nPetak kontak (sian) adalah tempat baterai robot diganti setelah robot diam di atasnya selama 5 detik."
                         },
                         "victim": {
                             "body": "Pilih jenis di panel (korban smiley - terluka wajah sedih, stabil wajah datar, tidak terluka wajah senang - dan yang palsu, target kognitif empat jenis - gas mudah terbakar, racun, korosif, peroksida organik - dan yang palsu) lalu klik di dekat dinding: ia ditempatkan di dinding tempat Anda klik.\nDi ruang 1 di sisi petak (satu per petak), di ruang 2 dan 3 di muka dinding 6 cm, dan di dua tempat pada lengkung (dalam dan luar). Seret yang sudah ditempatkan untuk memindahkannya di sepanjang dindingnya. Jika tidak bisa ditempatkan, baris status memberi tahu alasannya.\nPutar dial (Putaran tetap) untuk rotasinya, atau pilih Acak untuk putaran baru setiap kali. Untuk target kognitif, klik cincin target lalu warna di bawah; jumlah cincin menentukan jenisnya.\nKlik korban dengan jenis yang sama untuk memilihnya, lalu ubah putaran, cincin, atau posisinya di sepanjang dinding, atau hapus. Klik dengan jenis lain mengubah jenisnya."

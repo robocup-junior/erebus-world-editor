@@ -1144,10 +1144,19 @@
             },
             "checks": {
                 "problems": {
+                    "tileTwoKinds": "Des cases sont deux ou plus de trou, marais, case de contact, checkpoint, obstacle, départ et passage ({{count}}). Une case n’est qu’une de ces choses (règle {{rule_oneKind}})",
+                    "victimInPassage": "Des marqueurs muraux sont dans un passage entre zones ({{count}}) : il n’y en a pas dans les passages (règle {{rule_passageTokens}})",
                     "presetNotSupported": "Les modèles de salle 4 ne sont pas disponibles dans cet éditeur (passez en personnalisée)"
                 }
             },
             "status": {
+                "victim_passage": "Aucun marqueur mural dans un passage entre zones (règle {{rule_passageTokens}})",
+                "passageTaken": "Cette case est le départ ou un trou, un marais, une case de contact, un checkpoint ou un obstacle : elle ne peut pas être un passage (règle {{rule_oneKind}})",
+                "floor_startTaken": "Le départ ne peut pas aller sur un trou, un marais, une case de contact, un checkpoint, un obstacle ou un passage : une case n’est qu’une de ces choses (règle {{rule_oneKind}})",
+                "floor_onStart": "{{floor}} ne peut pas aller sur la case de départ : une case n’est qu’un de trou, marais, case de contact, checkpoint, obstacle, départ et passage (règle {{rule_oneKind}})",
+                "floor_onPassage": "{{floor}} ne peut pas aller sur une case de passage : une case n’est qu’un de trou, marais, case de contact, checkpoint, obstacle, départ et passage (règle {{rule_oneKind}})",
+                "floor_onObstacle": "{{floor}} ne peut pas aller sur une case avec un obstacle : une case n’est qu’un de trou, marais, case de contact, checkpoint, obstacle, départ et passage (règle {{rule_oneKind}})",
+                "floor_obstacleTaken": "Un obstacle ne peut pas aller sur le départ, un passage ou un trou, un marais, une case de contact ou un checkpoint : une case n’est qu’une de ces choses (règle {{rule_oneKind}})",
                 "floor_clear": "Cliquez pour retirer le sol (trou, marais, checkpoint, case de contact)"
             },
             "guide": {
@@ -1173,7 +1182,7 @@
                     "steps": {
                         "floor": {
                             "title": "Sol (F) : checkpoints, trous, marais, cases de contact, le départ",
-                            "body": "Choisissez un type et cliquez sur une case pour lui donner ce sol. Un nouveau clic avec le même type le retire.\nDépart est l’une des cases de la salle 1 : le robot y commence son parcours. Aucun retire le sol. Une case n’est qu’un de trou, marais, checkpoint, obstacle, départ et passage (règle {{rule_oneKind}}).\nLes règles demandent un checkpoint à chaque passage vers la salle 4, donc il s’y place de lui-même.\nUne case de contact (cyan) est l’endroit où le robot reçoit une batterie neuve après y être resté immobile 5 secondes."
+                            "body": "Choisissez un type et cliquez sur une case pour lui donner ce sol. Un nouveau clic avec le même type le retire.\nDépart est l’une des cases de la salle 1 : le robot y commence son parcours. Aucun retire le sol. Une case n’est qu’un de trou, marais, case de contact, checkpoint, obstacle, départ et passage (règle {{rule_oneKind}}).\nLes règles demandent un checkpoint à chaque passage vers la salle 4, donc il s’y place de lui-même.\nUne case de contact (cyan) est l’endroit où le robot reçoit une batterie neuve après y être resté immobile 5 secondes."
                         },
                         "victim": {
                             "body": "Choisissez un type dans le panneau (victimes smileys - blessée un visage triste, stable un visage neutre, indemne un visage joyeux - et leurs fausses, cibles cognitives de quatre types - gaz inflammable, poison, corrosif, peroxyde organique - et une fausse) et cliquez près d’un mur : elle se place sur le mur là où vous cliquez.\nElles vont sur les côtés des cases dans la salle 1 (une par case), sur les faces des murs de 6 cm dans les salles 2 et 3, et à deux places sur une courbe (intérieur et extérieur). Faites glisser une victime placée pour la déplacer le long de son mur. Là où elle ne peut pas aller, la ligne d’état dit pourquoi.\nTournez le cadran (Orientation fixe) pour son orientation, ou choisissez Aléatoire pour une nouvelle à chaque fois. Pour une cible cognitive, cliquez sur un anneau de la cible puis sur une couleur en dessous ; la somme des anneaux donne son type.\nCliquez sur une victime avec le même type pour la sélectionner, puis changez son orientation, ses anneaux ou sa position le long du mur, ou retirez-la. Un clic avec un autre type change son type."

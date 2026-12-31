@@ -1,6 +1,4 @@
-// The 2027 (draft) rules: contact tiles - on any tile, in any room (rule 4.3: a person can reach
-// the robot there, through the roof as well) - and the world file of Erebus 27 (a tile's contact
-// field, the smiley fakes' models); 2026 maps are written as before
+// The 2027 final rules: exclusive contact tiles, wall tokens in passages and Erebus 27 export.
 import { test } from 'vitest';
 import assert from 'node:assert';
 import type { MapData } from '../src/lib/types';
@@ -20,23 +18,22 @@ const paint = (map: MapData, room: number, tiles: number[][], borders: Set<strin
 const contactTiles = (world: string) => (world.match(/DEF \w+ (worldTile|halfTile) \{[^}]*?contact TRUE/g) || [])
   .map((t) => t.match(/(worldTile|halfTile)/)![1]);
 
-test('the 2027 rules: a draft, its rule book, contact tiles, smiley victims, the wall tokens at 3.8', () => {
+test('the 2027 rules: final rule book, contact tiles, smiley victims and passage restrictions', () => {
   const r = R.rulesFor(2027)!;
-  assert.ok(r.draft);
-  assert.strictEqual(r.book, 'https://junior.robocup.org/wp-content/uploads/2026/09/RCJRescueSimulation2027-draft.pdf');
+  assert.ok(!r.draft);
+  assert.strictEqual(r.book, 'https://junior.robocup.org/wp-content/uploads/2026/11/RCJRescueSimulation2027-final.pdf');
   assert.ok(!R.rulesFor(2026)!.draft);
   assert.ok(r.floors.some((k) => k.id === 'contact'));
   assert.ok(!R.rulesFor(2026)!.floors.some((k) => k.id === 'contact'));
   assert.deepStrictEqual(r.tokens.kinds.filter((k) => k.face).map((k) => [k.id, k.face]),
     [['H', 'face-frown'], ['S', 'face-meh'], ['U', 'face-smile']]);
   assert.deepStrictEqual(r.tokens.stamps.filter((s) => s.face).map((s) => s.idx).sort((a, b) => a - b), [0, 1, 2, 8, 9, 10]);
-  assert.strictEqual(r.refs.passageTokens, '3.8.2');
+  assert.strictEqual(r.refs.passageTokens, '3.8.2, 3.8.5');
   assert.deepStrictEqual(R.upcomingYears(), []);
 });
 
-test('a contact tile goes on any tile, in any room: beside the outer wall or not', () => {
+test('a contact tile can go inside the field or beside the outer wall', () => {
   const map = M.newMap(3, 3, 2027);
-  // the middle tile, inside the field: a person reaches the robot through the roof (4.3)
   assert.ok(M.setFloor(map, 3, 3, 'contact'));
   assert.strictEqual(M.floorKind(map, 3, 3), 'contact');
   assert.ok(M.setFloorKind(map, 3, 3, ''));
@@ -52,7 +49,61 @@ test('a contact tile goes on any tile, in any room: beside the outer wall or not
   assert.ok(M.setFloor(big, 3, 1, 'contact'));
   assert.ok(M.setFloorKind(big, 7, 3, 'contact'));
   assert.ok(M.setFloor(map, 5, 5, 'contact'));
-  assert.ok(!M.problems(map).some((p) => /contact/i.test(p.key)));
+  assert.ok(!M.problems(map).some((p) => p.key === 'tileTwoKinds'));
+});
+
+test('a contact tile cannot also be the start, a passage or a tile with an obstacle', () => {
+  const map = M.newMap(4, 2, 2027);
+  paint(map, 2, [[2, 0], [3, 0], [2, 1], [3, 1]], new Set());
+  assert.ok(M.setFloor(map, 3, 1, 'contact'));
+  assert.strictEqual(M.setFloor(map, 3, 1, 'start'), false);
+  assert.strictEqual(M.setFloor(map, 3, 1, 'obstacle'), false);
+  assert.strictEqual(M.togglePassage(map, 4, 1, [3, 1]), 'taken');
+  assert.ok(M.setFloor(map, 3, 1, 'clear'));
+  assert.strictEqual(M.togglePassage(map, 4, 1, [3, 1]), 'open');
+  assert.ok(M.setFloor(map, 1, 1, 'start'));
+  assert.ok(M.setFloor(map, 1, 3, 'obstacle'));
+  for (const [x, y] of [[1, 1], [3, 1], [1, 3]]) {
+    assert.strictEqual(M.setFloor(map, x, y, 'contact'), false);
+  }
+});
+
+test('a draft map keeps overlapping contact tiles on load and flags them until fixed', () => {
+  const draft = M.newMap(4, 2, 2027);
+  M.setFloor(draft, 1, 1, 'start');
+  let borders = paint(draft, 2, [[2, 0], [3, 0], [2, 1], [3, 1]], new Set());
+  M.togglePassage(draft, 4, 1, [3, 1]);
+  borders = M.syncBorderWalls(draft, borders);
+  M.setFloor(draft, 1, 3, 'obstacle');
+  const conflicts = [[1, 1], [1, 3], [3, 1]];
+  for (const [x, y] of conflicts) M.tileOf(draft, x, y)!.contact = true;
+
+  const map = M.normalize(JSON.parse(JSON.stringify(M.saved(draft))));
+  for (const [x, y] of conflicts) assert.ok(M.tileOf(map, x, y)!.contact);
+  const problem = M.problems(map).find((p) => p.key === 'tileTwoKinds');
+  assert.ok(problem?.block);
+  assert.deepStrictEqual(problem.show?.tiles, [[0, 0], [0, 1], [1, 0]]);
+  M.fixProblem(map, problem, borders);
+  for (const [x, y] of conflicts) assert.ok(!M.tileOf(map, x, y)!.contact);
+  assert.deepStrictEqual(map.startTile, { x: 1, y: 1, z: 0 });
+  assert.strictEqual(M.tileOf(map, 3, 1)!.color, M.borderAt(map, 4, 1)!.pass.color);
+  assert.ok(M.tileOf(map, 1, 3)!.obstacle);
+  assert.ok(!M.problems(map).some((p) => p.key === 'tileTwoKinds'));
+});
+
+test('a cognitive target on a passage wall is flagged and cannot be placed again', () => {
+  const map = M.newMap(4, 2, 2027);
+  M.setFloor(map, 1, 1, 'start');
+  let borders = paint(map, 2, [[2, 0], [3, 0], [2, 1], [3, 1]], new Set());
+  const rings = { code: 'YYYYY' };
+  assert.ok(M.setVictim(map, 3, 1, 'top', 'CT', false, rings));
+  assert.strictEqual(M.togglePassage(map, 4, 1, [3, 1]), 'open');
+  borders = M.syncBorderWalls(map, borders);
+  const problem = M.problems(map).find((p) => p.key === 'victimInPassage');
+  assert.ok(problem?.block);
+  M.fixProblem(map, problem, borders);
+  assert.ok(!M.edgeVictim(map, 3, 1));
+  assert.strictEqual(M.setVictim(map, 3, 1, 'top', 'CT', false, rings), false);
 });
 
 test('Erebus 27: contact tiles in the world file (worldTile and halfTile), fakes as their smiley models', () => {

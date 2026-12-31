@@ -1144,10 +1144,19 @@
             },
             "checks": {
                 "problems": {
+                    "tileTwoKinds": "Bazı kareler çukur, bataklık, temas karesi, kontrol noktası, engel, başlangıç ve geçitten iki veya daha fazlası ({{count}}). Bir kare bunlardan yalnızca biridir (kural {{rule_oneKind}})",
+                    "victimInPassage": "Bazı duvar işaretleri alanlar arasındaki bir geçitte ({{count}}): geçitlerde duvar işareti olmaz (kural {{rule_passageTokens}})",
                     "presetNotSupported": "Oda 4 hazır şablonları bu düzenleyicide kullanılamaz (özele geçin)"
                 }
             },
             "status": {
+                "victim_passage": "Alanlar arasındaki geçitlere duvar işareti konmaz (kural {{rule_passageTokens}})",
+                "passageTaken": "Bu kare başlangıç ya da çukur, bataklık, temas karesi, kontrol noktası veya engel; geçit olamaz (kural {{rule_oneKind}})",
+                "floor_startTaken": "Başlangıç çukur, bataklık, temas karesi, kontrol noktası, engel veya geçit karesine konamaz: bir kare bunlardan yalnızca biridir (kural {{rule_oneKind}})",
+                "floor_onStart": "{{floor}} başlangıç karesine konamaz: bir kare çukur, bataklık, temas karesi, kontrol noktası, engel, başlangıç ve geçitten yalnızca biridir (kural {{rule_oneKind}})",
+                "floor_onPassage": "{{floor}} geçit karesine konamaz: bir kare çukur, bataklık, temas karesi, kontrol noktası, engel, başlangıç ve geçitten yalnızca biridir (kural {{rule_oneKind}})",
+                "floor_onObstacle": "{{floor}} engelli bir kareye konamaz: bir kare çukur, bataklık, temas karesi, kontrol noktası, engel, başlangıç ve geçitten yalnızca biridir (kural {{rule_oneKind}})",
+                "floor_obstacleTaken": "Engel başlangıca, geçide ya da çukur, bataklık, temas karesi veya kontrol noktasına konamaz: bir kare bunlardan yalnızca biridir (kural {{rule_oneKind}})",
                 "floor_clear": "Zemini kaldırmak için tıklayın (çukur, bataklık, kontrol noktası, temas karesi)"
             },
             "guide": {
@@ -1173,7 +1182,7 @@
                     "steps": {
                         "floor": {
                             "title": "Zemin (F): kontrol noktaları, çukurlar, bataklıklar, temas kareleri, başlangıç",
-                            "body": "Bir tür seçin ve o zemini vermek için bir kareye tıklayın. Aynı türle tekrar tıklamak onu geri alır.\nBaşlangıç, oda 1'in karelerinden biridir: robot koşusuna orada başlar. Yok zemini kaldırır. Bir kare çukur, bataklık, kontrol noktası, engel, başlangıç ve geçitten yalnızca biridir (kural {{rule_oneKind}}).\nKurallar oda 4'e giden her geçitte bir kontrol noktası ister, bu yüzden oraya kendiliğinden konur.\nTemas karesi (camgöbeği), robotun üzerinde 5 saniye hareketsiz durduktan sonra pilinin değiştirildiği yerdir."
+                            "body": "Bir tür seçin ve o zemini vermek için bir kareye tıklayın. Aynı türle tekrar tıklamak onu geri alır.\nBaşlangıç, oda 1'in karelerinden biridir: robot koşusuna orada başlar. Yok zemini kaldırır. Bir kare çukur, bataklık, temas karesi, kontrol noktası, engel, başlangıç ve geçitten yalnızca biridir (kural {{rule_oneKind}}).\nKurallar oda 4'e giden her geçitte bir kontrol noktası ister, bu yüzden oraya kendiliğinden konur.\nTemas karesi (camgöbeği), robotun üzerinde 5 saniye hareketsiz durduktan sonra pilinin değiştirildiği yerdir."
                         },
                         "victim": {
                             "body": "Panelden bir tür seçin (gülen yüz kazazedeler - yaralı üzgün yüz, stabil nötr yüz, yaralanmamış mutlu yüz - ve sahteleri, dört türde bilişsel hedef - yanıcı gaz, zehir, aşındırıcı, organik peroksit - ve bir sahte) ve bir duvarın yakınına tıklayın: tıkladığınız yerdeki duvara konur.\nOda 1'de kare kenarlarına (kare başına bir), oda 2 ve 3'te 6 cm duvarların yüzlerine, bir eğride iki yere (iç ve dış) konur. Konmuş birini duvarı boyunca taşımak için sürükleyin. Konamayacağı yerde durum satırı nedenini söyler.\nDönüşü için kadranı çevirin (Sabit dönüş) veya her seferinde yenisi için “Rastgele” seçeneğini seçin. Bilişsel hedef için hedefin bir halkasına, sonra aşağıdaki bir renge tıklayın; halkaların toplamı türünü verir.\nSeçmek için aynı türle bir kazazedeye tıklayın, sonra dönüşünü, halkalarını veya duvar boyunca yerini değiştirin ya da kaldırın. Başka bir türle tıklamak türünü değiştirir."

@@ -82,13 +82,13 @@ e2e/                end-to-end tests (Playwright): screenshots, and the files th
 
 ### Rules by year
 
-One editor, one build, every year's rules in it - 2026, and 2027 (draft) - : a map file keeps its year (`"rules": 2026`; a file without one is of 2026) and opens in it, a new map is of the year chosen on the start screen (the latest at first), and the editor does what that year's rules say. A map goes to another year's rules only by the rules menu in the top bar (asked first; undo takes it back); the work kept in the browser opens only with its year chosen. The year's rules are a manifest (`src/rules/y2026.ts`, `y2027.ts`) that picks a version of each part:
+The editor includes the 2026 and 2027 rules. A map file keeps its year (`"rules": 2026`; a file without one is of 2026) and opens in it, a new map is of the year chosen on the start screen (the latest at first), and the editor does what that year's rules say. A map goes to another year's rules only by the rules menu in the top bar (asked first; undo takes it back); the work kept in the browser opens only with its year chosen. The year's rules are a manifest (`src/rules/y2026.ts`, `y2027.ts`) that picks a version of each part:
 
 | Part | What it holds |
 | --- | --- |
 | `geometry` | tile, wall thickness, the robot's size, how near it comes to identify a token |
 | `rooms` | for each room, the kinds of wall it takes (whole or half tile edges, walls inside a tile, curves, a picture) and where its victims go |
-| `floors` | the kinds of floor (each: its flag in the map file, its icon and colour, whether it is a hole - no floor, the robot keeps off it -, a checkpoint, and whether it keeps its tile to itself - a tile is no more than one of a swamp, a hole, a checkpoint, the start and a passage, rule 5.6.10.b.iii; 2027's contact tiles are not in that list) |
+| `floors` | the kinds of floor (each: its flag in the map file, its icon and colour, whether it is a hole - no floor, the robot keeps off it -, a checkpoint, and whether it keeps its tile to itself - a tile is no more than one of a swamp, a hole, a checkpoint, an obstacle, the start, a passage and, in 2027, a contact tile, rule 5.6.10.b.iii) |
 | `passages` | the colour of the passage between each pair of rooms, and whether a checkpoint is wanted right behind each passage into room 4 |
 | `tokens` | the kinds of victim (each: family - a victim of a symbol, a letter or a smiley face, or a ring target -, symbol, face, width, whether it can be fake, its codes in the map file), the room between them, whether they may go in passages, the ring target types, the room 4 stamps |
 | `scoring` | the most a map can score |
@@ -101,11 +101,17 @@ The rest of the editor asks `rulesOf(map)` (`src/rules/registry.ts`) and never n
 - **A change to a year's rules** (a correction to its rule book): change that year's part version, or give the year a new version if other years share it.
 - **Dropping a year**: take it out of `YEARS` and delete its manifest; then delete the parts and `"years"` texts nothing uses any more.
 
-### Adding a language
+### Translations
+
+When changing UI text, use the `LANGUAGES` list in `src/i18n.ts` from the current branch to find every locale to update. This includes wording changes to existing keys, which the translation tests cannot detect. For year-specific rule changes, update the matching key under `years.<year>` in every locale and keep its `{{name}}` parameters. Review related warnings, status messages and guide steps for the same rule.
+
+#### Adding a language
 
 1. Copy `src/lang/en.json` to `src/lang/<code>.json` (`<code>`: its BCP 47 code, such as `fr` or `pt-BR`) and translate the texts. Keep each `{{name}}` parameter as it is; it may move within the sentence. `listSep` is what joins the items of a list (`, ` in English, `・` in Japanese).
 2. Add it to `LANGUAGES` in `src/i18n.ts`: its code, its name in its own language (the list is in the order of these names: Latin script alphabetically, then the other scripts), the flag of the country most taken for it (from `flag-icons`, imported as a URL like the others), and its texts.
-3. `npm test`: `test/lang.test.ts` checks that every language has each key English has, with the same parameters, and that each file is in `LANGUAGES`.
+3. Run `npm test` to check translation keys and parameters against English. Add the locale to the language-switching test in `e2e/editor.spec.ts`.
+
+For a right-to-left locale, check that `dirOf()` in `src/i18n.ts` recognizes its language code. Check the layout in the language menu, editor and Room 4 creator, and verify that the map keeps its coordinate orientation. Persian (`fa`) is an existing example.
 
 The texts are grouped by what they are for: `common` (words used all over: close, undo, ...), `app` (the editor, its about menu and build), `rules`, `file` (new, open, save, the work kept), `export`, `map` (its name, size and outline), `tools` (their names, help and hints), `rooms`, `passages`, `floors`, `victims`, `targets`, `select`, `linear`, `checks`, `score`, `status` (the status line's messages), `guide` (the tour, the lesson, room 4's guides and the keys) and `room4` (the room 4 creator).
 
